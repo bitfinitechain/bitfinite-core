@@ -1,7 +1,7 @@
 # BitFinite (BFX) — Quantum Computing Posture
 
 **Subject:** BitFinite Core (fork of Bitcoin Cash Node v27, Bitcoin lineage)
-**Assessment date:** 2026-06-27 · **Last updated:** 2026-11-25 · **Branch:** `master`
+**Assessment date:** 2026-06-27 · **Last updated:** 2026-12-02 · **Branch:** `master`
 
 > **We will not market BitFinite as "quantum-proof."** It isn't — and neither is
 > Bitcoin, Bitcoin Cash, Litecoin, or any other secp256k1 proof-of-work chain that
@@ -145,7 +145,14 @@ A staged, no-false-promises plan:
 2. **Now: track upstream.** Follow Quantumroot and CHIP-2026-06 (see
    [Upstream progress](#upstream-progress-bitcoin-cash-2025-2026)) and the NIST
    standards (ML-DSA, SLH-DSA, Falcon). No mainnet chain should rush a non-standardized
-   scheme into consensus.
+   scheme into consensus. On 30 November 2026 Anthropic published a theoretical quantum
+   attack on the structured lattices behind ML-KEM and ML-DSA. At real key sizes it is
+   slower than attacks already known, so it threatens nothing today. Outside
+   cryptographers who reviewed it still recommend moving to post-quantum cryptography,
+   with hybrids that combine different kinds of math and systems built so one scheme can
+   be replaced quickly. We follow that advice. Both upstream routes above are hash-based,
+   so neither depends on lattices. Sources: [Anthropic](https://x.com/AnthropicAI/status/2127538548119339339),
+   [outside review](https://cirg.org/statements/1/).
 3. **Medium term — optional hash-strengthening.** Favor P2SH-32 (`OP_HASH256`,
    `src/script/standard.cpp:109`) where a 256-bit script-hash commitment is wanted over
    the 160-bit `hash160` margin.
@@ -159,7 +166,8 @@ A staged, no-false-promises plan:
 5. **Long term: post-quantum signatures, after BCH activates them.** Adopt BCH's
    post-quantum signature support once it is settled and live upstream, as an *opt-in*
    alongside ECDSA/Schnorr, so users can move funds to quantum-safe outputs ahead of
-   any CRQC. A hybrid (classical plus post-quantum) scheme is the likely first step.
+   any CRQC. A hybrid (classical plus post-quantum) scheme is the likely first step. A
+   hybrid also keeps funds safe if either of its two schemes is later weakened.
 
 Steps 4 and 5 are consensus changes. In the Bitcoin Cash lineage these activate as
 scheduled network upgrades that every node must adopt, so each needs miners, pools and
